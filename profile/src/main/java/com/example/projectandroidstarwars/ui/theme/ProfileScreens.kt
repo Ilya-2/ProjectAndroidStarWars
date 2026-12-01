@@ -37,7 +37,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import coil3.compose.AsyncImage
-import com.example.projectandroidstarwars.R
+import com.example.projectandroidstarwars.profile.R
 import com.example.projectandroidstarwars.domain.model.LessonTime
 import com.example.projectandroidstarwars.notifications.LessonReminderScheduler
 import com.example.projectandroidstarwars.viewmodel.ProfileViewModel
