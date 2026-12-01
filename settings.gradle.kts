@@ -24,4 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "ProjectAndroidStarWars"
 include(":app")
- 
+include(":profile")

@@ -8,8 +8,7 @@ import android.content.Intent
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
-import com.example.projectandroidstarwars.MainActivity
-import com.example.projectandroidstarwars.R
+import com.example.projectandroidstarwars.profile.R
 
 class LessonReminderReceiver : BroadcastReceiver() {
 
@@ -37,22 +36,21 @@ class LessonReminderReceiver : BroadcastReceiver() {
             LessonReminderScheduler.EXTRA_LESSON_TIME
         ).orEmpty()
 
-        val openAppIntent = Intent(
-            context,
-            MainActivity::class.java
-        ).apply {
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK or
-                    Intent.FLAG_ACTIVITY_CLEAR_TOP or
-                    Intent.FLAG_ACTIVITY_SINGLE_TOP
-        }
+        val contentIntent = context.packageManager
+            .getLaunchIntentForPackage(context.packageName)
+            ?.let { openAppIntent ->
+                openAppIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                        Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                        Intent.FLAG_ACTIVITY_SINGLE_TOP
 
-        val contentIntent = PendingIntent.getActivity(
-            context,
-            LessonReminderScheduler.NOTIFICATION_ID,
-            openAppIntent,
-            PendingIntent.FLAG_UPDATE_CURRENT or
-                    PendingIntent.FLAG_IMMUTABLE
-        )
+                PendingIntent.getActivity(
+                    context,
+                    LessonReminderScheduler.NOTIFICATION_ID,
+                    openAppIntent,
+                    PendingIntent.FLAG_UPDATE_CURRENT or
+                            PendingIntent.FLAG_IMMUTABLE
+                )
+            }
 
         val message =
             "$fullName, твоя любимая пара начинается в $lessonTime!"
